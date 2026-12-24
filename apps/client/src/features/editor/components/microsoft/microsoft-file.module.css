@@ -1,0 +1,39 @@
+.embedNodeView {
+  margin: var(--mantine-spacing-xs) 0;
+}
+
+.embedContainer {
+  display: flex;
+  width: 100%;
+}
+
+.embedWrapper {
+  position: relative;
+  min-width: 0;
+}
+
+.dots {
+  display: flex;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  flex: 0 0 var(--dds-icon-size);
+  height: var(--dds-icon-size);
+}
+
+.dot::after {
+  content: "";
+  width: rem(8px);
+  height: rem(8px);
+  border-radius: 50%;
+  background: var(--dds-decorative, var(--mantine-color-dimmed));
+}
+
+.dot[aria-pressed="true"]::after {
+  background: var(--mantine-primary-color-filled);
+}

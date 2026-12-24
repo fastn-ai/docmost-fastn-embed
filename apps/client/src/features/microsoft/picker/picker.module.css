@@ -1,0 +1,35 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  width: 100%;
+  padding: var(--mantine-spacing-xs) var(--dds-space-card);
+  border-bottom: rem(1px) solid var(--dds-line-row, var(--mantine-color-default-border));
+  text-align: start;
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.row:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+.row:focus-visible {
+  outline-offset: rem(-2px);
+}
+
+.row[aria-selected="true"] {
+  background: var(--dds-hover-ghost, var(--mantine-color-default-hover));
+}
+
+.selection {
+  display: flex;
+  flex: 0 0 var(--dds-checkbox-size);
+}
+
+.rowMain {
+  flex: 1;
+  min-width: 0;
+}

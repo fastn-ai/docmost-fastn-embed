@@ -1,0 +1,18 @@
+.node-status {
+    margin-right: 2px;
+
+    &.ProseMirror-selectednode {
+        outline: none;
+    }
+
+    /* .ProseMirror makes this as specific as core.css's dark selection rule, so it still wins in dark mode */
+    .ProseMirror &.selection,
+    .ProseMirror & *::selection {
+        background-color: transparent;
+    }
+
+    &.ProseMirror-selectednode .status-badge {
+        box-shadow: 0 0 0 2px light-dark(var(--mantine-primary-color-4), var(--mantine-primary-color-7));
+        border-radius: 3px;
+    }
+}

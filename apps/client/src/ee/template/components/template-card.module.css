@@ -1,0 +1,61 @@
+/* A Docmost card that lifts to the next shadow on hover; its actions show on hover or keyboard focus. */
+.card {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: box-shadow 150ms ease;
+
+  @mixin hover {
+    --paper-shadow: var(--mantine-shadow-sm);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--mantine-primary-color-filled);
+    outline-offset: 2px;
+  }
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--dds-icon-button-size);
+  height: var(--dds-icon-button-size);
+  border-radius: var(--dds-radius-control);
+  font-size: 18px;
+  line-height: 1;
+  background-color: var(--dds-canvas);
+  color: var(--dds-text-secondary);
+}
+
+.actions {
+  opacity: 0;
+  transition: opacity 100ms ease;
+
+  .card:hover &,
+  .card:focus-within & {
+    opacity: 1;
+  }
+}
+
+.title {
+  margin-top: var(--mantine-spacing-sm);
+  font-size: var(--dds-section-title-size);
+  font-weight: var(--dds-section-title-weight);
+  line-height: var(--dds-section-title-line-height);
+  letter-spacing: var(--dds-section-title-letter-spacing);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  color: var(--dds-text);
+}
+
+/* Pinned to the bottom, so tags line up across a row of cards. */
+.footer {
+  display: flex;
+  margin-top: auto;
+  padding-top: var(--mantine-spacing-sm);
+}

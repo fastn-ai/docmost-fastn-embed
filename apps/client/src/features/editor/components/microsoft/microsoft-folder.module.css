@@ -1,0 +1,238 @@
+.secondary {
+  color: var(--dds-text-tertiary, var(--mantine-color-dimmed));
+}
+
+.currentCrumb {
+  color: var(--mantine-color-text);
+}
+
+.folderNodeView {
+  margin: var(--mantine-spacing-xs) 0;
+}
+
+.frame {
+  container-type: inline-size;
+  width: 100%;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: var(--dds-body-size);
+  line-height: var(--dds-body-line-height);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--dds-space-label);
+  min-height: calc(var(--dds-icon-size) + rem(16px));
+  padding: rem(8px) var(--dds-space-cell);
+  border-bottom: rem(1px) solid var(--dds-line-header, var(--mantine-color-default-border));
+}
+
+.appIcon {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.breadcrumbs {
+  flex: 1;
+  min-width: 0;
+}
+
+.gallery {
+  padding-top: var(--dds-space-card);
+}
+
+.goBack + .gallery {
+  padding-top: 0;
+}
+
+.tableScroll {
+  overflow-x: auto;
+}
+
+.nameCell {
+  display: flex;
+  align-items: center;
+  gap: var(--mantine-spacing-xs);
+  min-width: 0;
+}
+
+.nameCell > svg {
+  flex-shrink: 0;
+}
+
+.metaCell {
+  composes: secondary;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sortButton {
+  composes: secondary;
+}
+
+.goBack {
+  composes: secondary;
+}
+
+.footer {
+  composes: secondary;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--mantine-spacing-sm);
+  padding: var(--mantine-spacing-xs) var(--dds-space-card);
+  border-top: rem(1px) solid var(--dds-line-header, var(--mantine-color-default-border));
+}
+
+.note {
+  composes: secondary;
+  padding: var(--mantine-spacing-xs) var(--dds-space-card);
+  border-top: rem(1px) solid var(--dds-line-header, var(--mantine-color-default-border));
+}
+
+/* The editor styles every table, cell, link and paragraph below it; the .ProseMirror prefix makes these rules outrank those */
+:global(.ProseMirror) .folderNodeView {
+  .table {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    table-layout: fixed;
+  }
+
+  .table :is(th, td) {
+    min-width: 0;
+    padding: var(--mantine-spacing-xs) var(--dds-space-card);
+    border: none;
+    border-bottom: rem(1px) solid var(--dds-line-row, var(--mantine-color-default-border));
+    vertical-align: middle;
+  }
+
+  .table td {
+    height: rem(40px);
+  }
+
+  .table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .table th {
+    padding: 0;
+    background: var(--dds-surface-subtle, var(--mantine-color-default-hover));
+    border-bottom-color: var(--dds-line-header, var(--mantine-color-default-border));
+  }
+
+  .table th:nth-child(2) {
+    width: rem(136px);
+  }
+
+  .table th:nth-child(3) {
+    width: rem(172px);
+  }
+
+  .sortButton {
+    display: flex;
+    align-items: center;
+    gap: rem(4px);
+    width: 100%;
+    min-height: var(--dds-control-height-sm);
+    padding: var(--dds-table-header-padding-y) var(--dds-space-card);
+    font-size: var(--dds-label-size);
+    font-weight: var(--dds-label-weight);
+    line-height: var(--dds-body-line-height);
+    white-space: nowrap;
+  }
+
+  button.sortButton:focus-visible {
+    outline: rem(2px) solid var(--mantine-primary-color-filled);
+    outline-offset: rem(-2px);
+  }
+
+  .table .nameLink {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: start;
+    text-decoration: none;
+    color: var(--mantine-color-text);
+    border-bottom: none;
+  }
+
+  .table .nameLink:focus-visible {
+    text-decoration: underline;
+  }
+
+  .table .goBackCell {
+    padding: 0;
+  }
+
+  .goBack {
+    display: flex;
+    align-items: center;
+    gap: var(--mantine-spacing-xs);
+    width: 100%;
+    padding: var(--mantine-spacing-xs) var(--dds-space-card);
+  }
+
+  .goBack > svg {
+    flex-shrink: 0;
+  }
+
+  .goBack:focus-visible {
+    outline-offset: rem(-2px);
+  }
+
+  .goBackLabel {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .table .emptyCell {
+    padding: 0;
+    text-align: center;
+  }
+
+  .header a:global(.mantine-ActionIcon-root) {
+    border-bottom-color: transparent;
+    color: var(--ai-color);
+  }
+
+  :global(.mantine-Text-root) {
+    margin-block: 0;
+  }
+
+  @media (hover: hover) {
+    .table .row:hover {
+      background-color: var(--mantine-color-default-hover);
+    }
+
+    button.sortButton:hover {
+      color: var(--mantine-color-text);
+    }
+
+    .table .nameLink:hover,
+    .goBack:hover {
+      text-decoration: underline;
+    }
+  }
+
+  @container (max-width: 32.5rem) {
+    .breadcrumbs > :not(:last-child) {
+      display: none;
+    }
+
+    .table :is(th, td):nth-child(3) {
+      display: none;
+    }
+  }
+
+  @container (max-width: 24rem) {
+    .table :is(th, td):nth-child(2) {
+      display: none;
+    }
+  }
+}
