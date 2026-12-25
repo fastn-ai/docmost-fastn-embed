@@ -235,6 +235,42 @@ export class EnvironmentService {
     return this.getConfigValue('STRIPE_WEBHOOK_SECRET');
   }
 
+  getFastnApiKey(): string | undefined {
+    return this.getConfigValue('FASTN_API_KEY');
+  }
+
+  getFastnBaseUrl(): string | undefined {
+    return this.getConfigValue('FASTN_BASE_URL')?.replace(/\/+$/, '');
+  }
+
+  getFastnWebhookUrl(): string | undefined {
+    return this.getConfigValue('FASTN_WEBHOOK_URL');
+  }
+
+  getFastnWebhookSecret(): string | undefined {
+    return this.getConfigValue('FASTN_WEBHOOK_SECRET');
+  }
+
+  getFastnIframeConfigId(): string | undefined {
+    return this.getConfigValue('FASTN_IFRAME_CONFIG_ID');
+  }
+
+  isFastnPageContentEnabled(): boolean {
+    const enabled = this.getConfigValue(
+      'FASTN_SEND_PAGE_CONTENT',
+      'false',
+    ).toLowerCase();
+    return enabled === 'true';
+  }
+
+  getFastnUpdateDelaySeconds(): number {
+    const delay = parseInt(
+      this.getConfigValue('FASTN_UPDATE_DELAY_SECONDS', '120'),
+      10,
+    );
+    return Number.isFinite(delay) && delay >= 0 ? delay : 120;
+  }
+
   getBillingTrialDays(): number {
     return parseInt(this.getConfigValue('BILLING_TRIAL_DAYS', '14'));
   }

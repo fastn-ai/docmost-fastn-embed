@@ -206,6 +206,26 @@ export class EnvironmentVariables {
     },
   )
   CLICKHOUSE_URL: string;
+
+  @IsOptional()
+  @ValidateIf((obj) => obj.FASTN_BASE_URL != '' && obj.FASTN_BASE_URL != null)
+  @IsUrl({ protocols: ['https', 'http'], require_tld: false })
+  FASTN_BASE_URL: string;
+
+  @IsOptional()
+  @ValidateIf(
+    (obj) => obj.FASTN_WEBHOOK_URL != '' && obj.FASTN_WEBHOOK_URL != null,
+  )
+  @IsUrl({ protocols: ['https', 'http'], require_tld: false })
+  FASTN_WEBHOOK_URL: string;
+
+  @IsOptional()
+  @ValidateIf(
+    (obj) =>
+      obj.FASTN_SEND_PAGE_CONTENT != '' && obj.FASTN_SEND_PAGE_CONTENT != null,
+  )
+  @IsIn(['true', 'false'])
+  FASTN_SEND_PAGE_CONTENT: string;
 }
 
 export function validate(config: Record<string, any>) {
