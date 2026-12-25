@@ -4,7 +4,7 @@ This repo is a showcase of fastn embedded in [Docmost](https://github.com/docmos
 
 - **`main`** is Docmost `main` @ `b2157ae` (v0.98.x), unchanged. The `apps/server/src/ee` submodule is not included; the community build works without it.
 - **`fastn-embed`** adds two commits on top:
-  1. the Docmost change itself (the same commit as `mZeeDevv/docmost` branch `feat/fastn-integration-hub`, proposed upstream);
+  1. the Docmost change itself;
   2. this guide and the `fastn/` folder (workflows, build scripts, plan, issues, verification, video sources).
 
 ## Why it exists
@@ -66,7 +66,6 @@ Self-hosted Docmost teams ask for automatic copies of their spaces in their own 
 - `build/`: scripts that created the workflows, configs and test suites.
 - `send-test-event.py`: fires signed test events (valid, duplicate, unknown customer, no key, bad signature).
 - `video/`, `video-script.md`: slide and render sources for the demo video.
-- `UPSTREAM_ISSUE.md`, `UPSTREAM_PR_BODY.md`: the upstream proposal texts.
 
 ## Status
 
@@ -78,12 +77,9 @@ Self-hosted Docmost teams ask for automatic copies of their spaces in their own 
 - [x] Apps connected as Acme
 - [x] End to end with real Drive and Sheets (one update per edit session; restricted page never sent)
 - [x] Guide written, secret scan clean, `ee` untouched
-- [ ] Upstream PR: blocked, docmost/docmost only accepts PRs from collaborators; branch pushed to mZeeDevv/docmost
-- [ ] Proposal issue on docmost/docmost, CLA
 - [x] Video ≤ 90 s (48.6 s)
 - [ ] Video approved and uploaded; links added
 - [ ] Trackers updated
-- [ ] Maintainer comments answered
 
 ## Setup
 
@@ -106,7 +102,6 @@ Self-hosted Docmost teams ask for automatic copies of their spaces in their own 
 
 ## Links
 
-- Upstream branch: [mZeeDevv/docmost, feat/fastn-integration-hub](https://github.com/mZeeDevv/docmost/tree/feat/fastn-integration-hub). docmost/docmost only accepts PRs from collaborators, so it goes upstream through a proposal issue first.
 - Google Doc: [Docmost × fastn: how it was embedded](https://docs.google.com/document/d/1U1AbCfVbfvxyHsQDaWmNM2OvL0_q3RKStoSmPigtnzQ/edit) (fastn team Drive; the demo video is in the same folder).
 
 ## A note on page webhooks
