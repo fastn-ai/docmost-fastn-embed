@@ -1,0 +1,128 @@
+[
+ {
+  "id": "01",
+  "kind": "title",
+  "lines": [
+   {
+    "text": "Docmost × fastn",
+    "size": 96
+   },
+   {
+    "text": "Your pages, in the tools your team already uses",
+    "size": 56,
+    "bold": false,
+    "color": [
+     203,
+     213,
+     225
+    ]
+   },
+   {
+    "text": "Google Drive · Google Sheets",
+    "size": 40,
+    "bold": false,
+    "color": [
+     251,
+     191,
+     36
+    ]
+   }
+  ]
+ },
+ {
+  "id": "02",
+  "kind": "bullets",
+  "step": "The problem",
+  "caption": "Self-hosted teams want their pages elsewhere too",
+  "sub": "One integration per vendor doesn't scale",
+  "items": [
+   {
+    "title": "#2819  Automated per-space exports with configurable storage backends",
+    "meta": "docmost/docmost · open"
+   },
+   {
+    "title": "#346  Implement API support for Docmost",
+    "meta": "docmost/docmost · connect Docmost to other tools"
+   }
+  ]
+ },
+ {
+  "id": "03",
+  "kind": "diagram",
+  "step": "How it works",
+  "caption": "Docmost sends three page events. fastn does the rest.",
+  "sub": "Each workspace connects its own apps; events reach only that workspace's apps"
+ },
+ {
+  "id": "05",
+  "kind": "shot",
+  "step": "Step 1",
+  "caption": "Acme's admin connects its own apps inside Docmost",
+  "sub": "Settings → Integrations → More apps: the fastn hub, embedded",
+  "shots": [
+   "/Users/hamzakhattak/docmost-fastn/fastn/video/shots/05-hub.jpg"
+  ]
+ },
+ {
+  "id": "06",
+  "kind": "shot",
+  "step": "Step 2",
+  "caption": "Someone writes a page in the Handbook space",
+  "sub": "Creating or editing sends page.created / page.updated",
+  "shots": [
+   "/Users/hamzakhattak/docmost-fastn/fastn/video/shots/06-page.jpg"
+  ]
+ },
+ {
+  "id": "07",
+  "kind": "shot",
+  "step": "Result",
+  "caption": "A Markdown copy in Drive, a row in Sheets",
+  "sub": "Docmost / Handbook / Expense policy.md · \"Docmost page log\" sheet",
+  "shots": [
+   "/Users/hamzakhattak/docmost-fastn/fastn/video/shots/07-drive.jpg",
+   "/Users/hamzakhattak/docmost-fastn/fastn/video/shots/07-sheets.jpg"
+  ]
+ },
+ {
+  "id": "08",
+  "kind": "shot",
+  "step": "Trash",
+  "caption": "Move the page to trash: the copy is archived",
+  "sub": "Drive: Archived folder, nothing deleted · Sheets: created, updated, deleted",
+  "shots": [
+   "/Users/hamzakhattak/docmost-fastn/fastn/video/shots/08-archived.jpg",
+   "/Users/hamzakhattak/docmost-fastn/fastn/video/shots/08-sheets.jpg"
+  ]
+ },
+ {
+  "id": "09",
+  "kind": "title",
+  "lines": [
+   {
+    "text": "Docmost × fastn",
+    "size": 88
+   },
+   {
+    "text": "One hub. Every app your team uses.",
+    "size": 48,
+    "bold": false,
+    "color": [
+     203,
+     213,
+     225
+    ]
+   },
+   {
+    "text": "github.com/fastn-ai/docmost-fastn-embed",
+    "size": 40,
+    "bold": false,
+    "color": [
+     251,
+     191,
+     36
+    ]
+   }
+  ]
+ }
+]

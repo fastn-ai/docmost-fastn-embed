@@ -1,0 +1,6 @@
+#!/bin/bash
+# fapi METHOD PATH [JSON]  - calls the fastn platform API with the key from docmost/.env; never prints the key.
+set -e
+ENVF=~/docmost-fastn/docmost/.env
+K=$(grep -E '^FASTN_API_KEY=' $ENVF | cut -d= -f2-); B=$(grep -E '^FASTN_BASE_URL=' $ENVF | cut -d= -f2-)
+curl -s -X "$1" "$B$2" -H "Authorization: Bearer $K" -H 'Content-Type: application/json' ${FAPI_ORG:+-H "x-org-id: $FAPI_ORG"} ${3:+-d "$3"} -w '\nHTTP %{http_code}\n' | sed -E 's/(emb|fsk)_[A-Za-z0-9_-]{8,}/\1_[redacted]/g'
