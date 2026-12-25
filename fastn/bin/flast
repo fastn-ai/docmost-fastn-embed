@@ -1,0 +1,5 @@
+#!/bin/bash
+# flast WORKFLOW_ID  - print the newest execution (id, created, status, output)
+F=~/docmost-fastn/fastn/bin/fapi
+e=$($F GET "/api/v1/workflows/$1/executions?limit=1" | python3 -c "import sys,json;b=sys.stdin.read().rsplit('\nHTTP',1)[0];d=json.loads(b)['data'];print((d if isinstance(d,list) else d['items'])[0]['id'])")
+$F GET "/api/v1/workflows/executions/$e" | python3 -c "import sys,json;b=sys.stdin.read().rsplit('\nHTTP',1)[0];d=json.loads(b)['data'];print('$e',d['createdAt'],d['status'],json.dumps(d.get('output'))[:260],str(d.get('error') or '')[:200])"

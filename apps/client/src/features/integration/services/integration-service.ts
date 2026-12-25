@@ -66,3 +66,22 @@ export async function unfurlUrl(data: {
   }>("/integrations/unfurl", data);
   return req.data.data;
 }
+
+export type FastnStatus = { enabled: boolean };
+
+export type FastnToken = {
+  token: string;
+  baseUrl: string;
+  configId: string | null;
+  expiresIn: number | null;
+};
+
+export async function getFastnStatus(): Promise<FastnStatus> {
+  const req = await api.post<FastnStatus>("/integrations/fastn/status");
+  return req.data;
+}
+
+export async function getFastnToken(): Promise<FastnToken> {
+  const req = await api.post<FastnToken>("/integrations/fastn/token");
+  return req.data;
+}

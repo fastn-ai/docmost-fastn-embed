@@ -71,3 +71,11 @@ export function useDisconnectIntegration() {
     },
   });
 }
+
+export function useFastnStatus(enabled = true) {
+  return useQuery({
+    queryKey: ["fastn-status"],
+    queryFn: integrationService.getFastnStatus,
+    enabled,
+  });
+}

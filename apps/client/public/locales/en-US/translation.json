@@ -2844,5 +2844,12 @@
   "{{app}} folder: {{name}}": "{{app}} folder: {{name}}",
   "Video: {{name}}": "Video: {{name}}",
   "Audio: {{name}}": "Audio: {{name}}",
-  "PDF: {{name}}": "PDF: {{name}}"
+  "PDF: {{name}}": "PDF: {{name}}",
+  "More apps (fastn)": "More apps (fastn)",
+  "Connect Google Drive, Google Sheets and other apps to page events in this workspace.": "Connect Google Drive, Google Sheets and other apps to page events in this workspace.",
+  "More apps": "More apps",
+  "Connect this workspace's own apps. Page events are sent to fastn, which runs the connected apps.": "Connect this workspace's own apps. Page events are sent to fastn, which runs the connected apps.",
+  "Back to integrations": "Back to integrations",
+  "Could not open integrations": "Could not open integrations",
+  "Your session with fastn expired. Reload the page.": "Your session with fastn expired. Reload the page."
 }

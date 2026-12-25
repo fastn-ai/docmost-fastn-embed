@@ -1,0 +1,10 @@
+#!/bin/bash
+# frun CODE_FILE INPUT_JSON [HEADERS_JSON] [EXTRA_JSON]  - run workflow code in the fastn sandbox; prints result/error + step summary.
+B=$(python3 -c "import json,sys;d={'code':open(sys.argv[1]).read(),'input':json.loads(sys.argv[2]),'headers':json.loads(sys.argv[3] if len(sys.argv)>3 else '{}')};d.update(json.loads(sys.argv[4] if len(sys.argv)>4 else '{}'));print(json.dumps(d))" "$@")
+~/docmost-fastn/fastn/bin/fapi POST /api/v1/workflows/test "$B" | python3 -c "
+import sys,json;t=sys.stdin.read();b,c=t.rsplit('\nHTTP',1)
+try: j=json.loads(b)
+except Exception: print(c,b[:800]); sys.exit(1)
+d=j.get('data',j)
+print('HTTP',c.strip(),'| result:',json.dumps(d.get('result'))[:int(__import__('os').environ.get('FRUN_MAX','4000'))] if 'result' in d else '', '| error:', (d.get('error') or j.get('error') or '')[:500] if isinstance(d.get('error') or j.get('error'),str) else json.dumps(d.get('error') or j.get('error'))[:500])
+for s in d.get('trace',[]) or []: print('  ',s.get('step'),s.get('status'),(json.dumps(s.get('error'))[:200] if s.get('error') else ''))"
