@@ -18,9 +18,14 @@ export enum QueueName {
   BASE_QUEUE = '{base-queue}',
   BASE_IMPORT_QUEUE = '{base-import-queue}',
   SIEM_QUEUE = '{siem-queue}',
+  FASTN_QUEUE = '{fastn-queue}',
 }
 
 export enum QueueJob {
+  FASTN_PAGE_CREATED = 'fastn-page-created',
+  FASTN_PAGE_UPDATED = 'fastn-page-updated',
+  FASTN_PAGE_DELETED = 'fastn-page-deleted',
+
   SEND_EMAIL = 'send-email',
   DELETE_SPACE_ATTACHMENTS = 'delete-space-attachments',
   ATTACHMENT_INDEX_CONTENT = 'attachment-index-content',
