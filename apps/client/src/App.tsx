@@ -100,6 +100,9 @@ const OAuthConsent = lazyWithPrefetch(() => import("@/ee/oauth/pages/oauth-conse
 const Integrations = lazyWithPrefetch(
   () => import("@/features/integration/pages/integrations.tsx"),
 );
+const FastnHub = lazyWithPrefetch(
+  () => import("@/features/integration/pages/fastn-hub.tsx"),
+);
 const Connections = lazyWithPrefetch(
   () => import("@/features/integration/pages/connections.tsx"),
 );
@@ -250,6 +253,7 @@ export default function App() {
             />
             <Route path={"verifications"} element={<VerifiedPages />} />
             <Route path={"integrations"} element={<Integrations />} />
+            <Route path={"integrations/fastn"} element={<FastnHub />} />
             <Route path={"announcements"} element={<Announcements />} />
             {!isCloud() && <Route path={"license"} element={<License />} />}
             {isCloud() && <Route path={"billing"} element={<Billing />} />}

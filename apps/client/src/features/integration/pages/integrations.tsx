@@ -16,6 +16,7 @@ import { getOAuthInstallUrl } from "../services/integration-service";
 import { notifications } from "@mantine/notifications";
 import useUserRole from "@/hooks/use-user-role";
 import HtmlBlockIntegrationRow from "@/ee/html-block/components/html-block-integration-row";
+import FastnIntegrationRow from "../components/fastn-integration-row";
 
 export default function Integrations() {
   const { t } = useTranslation();
@@ -133,6 +134,7 @@ export default function Integrations() {
             );
           })}
           {isAdmin && isBetaHtmlBlocks() && <HtmlBlockIntegrationRow />}
+          {isAdmin && <FastnIntegrationRow />}
         </Stack>
       )}
     </>

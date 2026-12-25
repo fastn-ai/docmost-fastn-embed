@@ -1,6 +1,18 @@
+import {
+  BadGatewayException,
+  ServiceUnavailableException,
+} from '@nestjs/common';
+import { User, Workspace } from '@docmost/db/types/entity.types';
 import { FastnService } from './fastn.service';
 import { buildFastnEvent } from './fastn-event';
 import { signDelivery } from './fastn-signature';
+
+const workspace = { id: 'ws-1', name: 'Acme' } as Workspace;
+const user = {
+  id: 'user-1',
+  name: 'Jane Doe',
+  email: 'jane.doe@acme.test',
+} as User;
 
 function env(overrides: Record<string, unknown> = {}) {
   const values = {
@@ -43,6 +55,67 @@ describe('FastnService', () => {
   beforeEach(() => {
     fetchMock = jest.fn();
     global.fetch = fetchMock as any;
+  });
+
+  describe('mintToken', () => {
+    it('posts the workspace as the customer and returns data.token', async () => {
+      fetchMock.mockResolvedValue(
+        response(200, { data: { token: 'tok', expiresIn: 3600 } }),
+      );
+      const service = new FastnService(env());
+
+      await expect(service.mintToken(workspace, user)).resolves.toEqual({
+        token: 'tok',
+        baseUrl: 'https://api.fastn.test',
+        configId: 'eic_1',
+        expiresIn: 3600,
+      });
+
+      const [url, init] = fetchMock.mock.calls[0];
+      expect(url).toBe('https://api.fastn.test/v1/embed/token');
+      expect(init.headers.authorization).toBe('Bearer test-api-key');
+      expect(JSON.parse(init.body)).toEqual({
+        endOrgId: 'docmost-ws-1',
+        createIfMissing: true,
+        customerName: 'Acme',
+        userId: 'docmost-user-user-1',
+        userEmail: 'jane.doe@acme.test',
+        userName: 'Jane Doe',
+      });
+    });
+
+    it('creates the customer and retries on 404', async () => {
+      fetchMock
+        .mockResolvedValueOnce(response(404))
+        .mockResolvedValueOnce(response(201))
+        .mockResolvedValueOnce(response(200, { data: { token: 'tok' } }));
+      const service = new FastnService(env());
+
+      await expect(service.mintToken(workspace, user)).resolves.toMatchObject({
+        token: 'tok',
+      });
+      expect(fetchMock.mock.calls[1][0]).toBe('https://api.fastn.test/v1/orgs');
+      expect(JSON.parse(fetchMock.mock.calls[1][1].body)).toEqual({
+        name: 'Acme',
+        orgId: 'docmost-ws-1',
+      });
+    });
+
+    it('throws 503 when no key is configured', async () => {
+      const service = new FastnService(env({ getFastnApiKey: () => '' }));
+      await expect(service.mintToken(workspace, user)).rejects.toBeInstanceOf(
+        ServiceUnavailableException,
+      );
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('throws 502 when fastn refuses', async () => {
+      fetchMock.mockResolvedValue(response(401, { error: 'bad key' }));
+      const service = new FastnService(env());
+      await expect(service.mintToken(workspace, user)).rejects.toBeInstanceOf(
+        BadGatewayException,
+      );
+    });
   });
 
   describe('sendEvent', () => {
